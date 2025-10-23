@@ -46,4 +46,44 @@ class Database
     {
         return self::connection()->lastInsertId();
     }
+
+    public static function fetchColumn(string $sql, array $params = [], int $column = 0)
+    {
+        $stmt = self::query($sql, $params);
+        return $stmt->fetchColumn($column);
+    }
+
+    public static function beginTransaction(): void
+    {
+        self::connection()->beginTransaction();
+    }
+
+    public static function commit(): void
+    {
+        self::connection()->commit();
+    }
+
+    public static function rollBack(): void
+    {
+        $pdo = self::connection();
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+    }
+
+    public static function transaction(callable $callback)
+    {
+        $pdo = self::connection();
+        try {
+            $pdo->beginTransaction();
+            $result = $callback($pdo);
+            $pdo->commit();
+            return $result;
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
+    }
 }

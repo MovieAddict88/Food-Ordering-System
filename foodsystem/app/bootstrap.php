@@ -5,6 +5,14 @@
 ini_set('display_errors', '1');
 error_reporting(E_ALL);
 
+// Ensure consistent UTF-8 internal encoding
+if (function_exists('mb_internal_encoding')) {
+    mb_internal_encoding('UTF-8');
+}
+if (function_exists('mb_http_output')) {
+    mb_http_output('UTF-8');
+}
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -46,5 +54,13 @@ if (!defined('UPLOADS_DIR')) {
 }
 if (!is_dir(UPLOADS_DIR)) {
     @mkdir(UPLOADS_DIR, 0775, true);
+}
+
+// Set default headers for security and caching hints where appropriate in web context
+if (PHP_SAPI !== 'cli') {
+    header_remove('X-Powered-By');
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
 }
 

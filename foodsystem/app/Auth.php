@@ -38,4 +38,31 @@ class Auth
             redirect(base_url('../admin/login.php'));
         }
     }
+
+    public static function id(): ?int
+    {
+        return isset($_SESSION['admin_user']['id']) ? (int)$_SESSION['admin_user']['id'] : null;
+    }
+
+    public static function hasRole(string $role): bool
+    {
+        $user = self::user();
+        if (!$user) return false;
+        return isset($user['role']) && strtolower((string)$user['role']) === strtolower($role);
+    }
+
+    public static function requireAuth(): void
+    {
+        if (!self::check()) {
+            redirect(base_url('../admin/login.php'));
+        }
+    }
+
+    public static function requireRole(string $role): void
+    {
+        self::requireAuth();
+        if (!self::hasRole($role)) {
+            abort(403, 'Forbidden');
+        }
+    }
 }
