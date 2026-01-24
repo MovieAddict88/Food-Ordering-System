@@ -1,0 +1,20 @@
+{
+  "name": "food-delivery/system",
+  "description": "Pure PHP + MySQL food delivery backend and admin panel",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-pdo": "*",
+    "ext-json": "*"
+  },
+  "require-dev": {},
+  "suggest": {
+    "phpmailer/phpmailer": "Recommended for SMTP email delivery",
+    "firebase/php-jwt": "If you prefer a maintained JWT implementation"
+  },
+  "autoload": {
+    "psr-4": {
+      "FoodDelivery\\": "src/"
+    }
+  }
+}
